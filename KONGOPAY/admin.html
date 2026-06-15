@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KongoPay | Supervision FinTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Animation et styles identiques à index.html */
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .transaction-row:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        input:focus {
+            outline: none;
+            ring: 2px solid #10b981;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-900 to-teal-800 min-h-screen">
+    <div class="container mx-auto px-4 py-6 md:py-10">
+        <!-- En-tête identique à l'index -->
+        <div class="text-center mb-8 md:mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white drop-shadow-lg flex items-center justify-center gap-2">
+                <span></span> KongoPay – Supervision
+            </h1>
+            <p class="text-emerald-200 text-lg mt-2">Tableau de bord de conformité – Brigade Financière</p>
+            <p class="text-emerald-300 text-sm mt-1">Transactions suspectes • Anti-blanchiment • Blocage</p>
+        </div>
+
+        <!-- Carte de connexion administrateur (visible initialement) -->
+        <div id="adminLoginCard" class="max-w-md mx-auto bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-6 border border-white/20">
+            <h2 class="text-xl font-semibold text-white mb-4"> Accès superviseur</h2>
+            <input type="password" id="adminSecret" placeholder="Jeton administrateur" class="w-full p-3 rounded-lg mb-4 bg-white/20 text-white placeholder-white/70 focus:ring-2 focus:ring-amber-400">
+            <button id="btnAdminLogin" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition transform active:scale-95">Accéder au tableau de bord</button>
+            <p class="text-xs text-emerald-200 text-center mt-4"> Connexion sécurisée – Jetons éphémères</p>
+        </div>
+
+        <!-- Dashboard de conformité (caché après connexion) -->
+        <div id="adminDashboard" class="hidden max-w-6xl mx-auto mt-10">
+            <div class="bg-white/20 backdrop-blur rounded-2xl p-6 text-white shadow-xl border border-white/20">
+                <!-- En-tête avec déconnexion -->
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span></span> Transactions suspectes & alerte conformité
+                    </h2>
+                    <div class="flex gap-3">
+                <button id="refreshBtn" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-full transition flex items-center gap-2 text-sm">
+                            <span></span> Rafraîchir
+                        </button>
+                        <button id="logoutAdminBtn" class="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-full transition text-sm">Déconnexion</button>
+                    </div>
+                </div>
+
+                <!-- Tableau des transactions -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-white border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/20 text-left">
+                                <th class="py-3 px-2">ID</th>
+                                <th class="py-3 px-2">Expéditeur</th>
+                                <th class="py-3 px-2">Destinataire</th>
+                                <th class="py-3 px-2">Montant (FCFA)</th>
+                                <th class="py-3 px-2">Statut</th>
+                                <th class="py-3 px-2">Date</th>
+                                <th class="py-3 px-2">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suspiciousTableBody">
+                            <tr><td colspan="7" class="text-center py-8 text-gray-300">Chargement des transactions suspectes...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pied de page info conformité -->
+                <div class="mt-6 text-sm text-emerald-200 border-t border-white/20 pt-4 flex justify-between">
+                    <span>Conformité LBC/FT – Seuils : > 1 000 000 FCFA ou comportements anormaux</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
